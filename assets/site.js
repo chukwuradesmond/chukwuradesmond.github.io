@@ -1,5 +1,6 @@
 
 (function(){
+  document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.card,.case,.stat,.dash a');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px');});
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Reveal on scroll
   var els = document.querySelectorAll('.reveal');
