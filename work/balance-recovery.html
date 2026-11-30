@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovering $12,112 the system could not see · Chukwura Desmond</title>
+<meta name="description" content="Tracing customer funds on chain when a platform's records showed less than customers actually had.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="page">
+<nav><div class="wrap">
+  <a class="brand" href="../">Chukwura Desmond<span>.</span></a>
+  <div class="navlinks"><a href="../#work">Work</a><a href="../#dashboards">Dashboards</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></div>
+</div></nav>
+<main class="wrap">
+<a class="crumb" href="../#work">← All work</a>
+
+<section class="casehero">
+  <div class="big reveal">$12,112</div>
+  <h1 class="reveal d1">Recovering money the system could not see</h1>
+  <p class="sub reveal d2">A consumer crypto platform was recording lower balances than its customers actually had. I went to the chain to find out where the money really was.</p>
+  <div class="facts reveal d3">
+    <div class="fact"><small>Scope</small><b>878 customer transactions</b></div>
+    <div class="fact"><small>Chains</small><b>Base, Polygon and others</b></div>
+    <div class="fact"><small>Outcome</small><b>Funds found, bug fixed</b></div>
+  </div>
+</section>
+<div class="story">
+  <h2 class="reveal">The problem</h2>
+  <p class="reveal">Customers' balances in the platform's records were lower than they should have been. Hundreds of transactions showed as failed, yet customers had sent the money.</p>
+  <h2 class="reveal">What I did</h2>
+  <ol class="steps">
+    <li class="reveal"><b>Went to the source.</b> Took each affected transaction hash and traced it on chain across Base, Polygon and other networks.</li>
+    <li class="reveal"><b>Found the funds.</b> The money had arrived and settled; the platform simply had not counted it.</li>
+    <li class="reveal"><b>Found the cause.</b> Reconciliation was reading the payment provider's status instead of the value that actually settled on chain.</li>
+    <li class="reveal"><b>Handed engineering a clear fix.</b> Reported the defect with evidence so the team could correct the logic and the affected balances.</li>
+  </ol>
+  <h2 class="reveal">The result</h2>
+  <p class="reveal"><b>$12,112 across 878 transactions accounted for</b>, customer balances corrected, and a reconciliation bug closed before it could keep growing.</p>
+</div>
+
+<div class="next reveal"><a class="btn btn-ghost" href="../#work">← Back to all work</a><a class="btn btn-primary" href="mailto:chukwuradesmond10@gmail.com">Talk to me about this →</a></div>
+</main>
+<footer><div class="wrap"><span>© 2026 Chukwura Desmond</span><a href="../">chukwuradesmond.github.io</a></div></footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
