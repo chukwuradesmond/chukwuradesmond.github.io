@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KyberSwap Order Flow · Chukwura Desmond</title>
+<meta name="description" content="Onchain teardown of KyberSwap on Ethereum: which apps send the order flow, 23 to 29 Nov 2026.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px}
+.kpi b{display:block;font-family:'Geist Mono',monospace;font-size:26px;font-weight:500;letter-spacing:-.03em}
+.kpi span{font-size:13px;color:var(--muted)}
+.chart{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 18px 12px;margin-top:16px}
+.chart h4{font-size:14px;font-weight:600;margin-bottom:12px}
+.row{display:grid;grid-template-columns:120px 1fr 150px;gap:10px;align-items:center;font-size:13.5px;margin:7px 0}
+@media (max-width:560px){.row{grid-template-columns:92px 1fr 104px;font-size:12.5px}}
+.row .lab{color:var(--muted)}
+.row .val{font-family:'Geist Mono',monospace;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar i.dim{background:#5f6873}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:6px;font-family:'Geist Mono',monospace;font-size:12.5px}
+.split div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.legend{font-size:12.5px;color:var(--faint);margin-top:10px}
+.flow{display:grid;grid-template-columns:repeat(5,auto);gap:8px;align-items:center;margin-top:16px;font-size:13px;overflow-x:auto}
+.flow .node{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:center;min-width:120px}
+.flow .node b{display:block;font-family:'Geist Mono',monospace;font-size:15px;color:var(--accent)}
+.flow .arr{color:var(--faint);font-family:'Geist Mono',monospace}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);text-align:center}}
+.bets{list-style:none;display:grid;gap:10px;margin-top:14px}
+.bets li{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px}
+.bets b{display:block;font-weight:600}
+.bets span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.method{font-size:14px;color:var(--muted)}
+.method li{margin:6px 0 6px 18px}
+code{font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--ink);word-break:break-all}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="page">
+<nav><div class="wrap">
+  <a class="brand" href="../">Chukwura Desmond<span>.</span></a>
+  <div class="navlinks"><a href="../#work">Work</a><a href="../ai/">AI</a><a href="../#contact">Contact</a></div>
+</div></nav>
+<main class="wrap">
+<p class="crumb">Onchain teardown · KyberSwap · Ethereum · data 23 to 29 Nov 2026</p>
+<section class="casehero">
+  <div class="big reveal">33%</div>
+  <h1 class="reveal d1">A third of KyberSwap's Ethereum volume arrives with no source tag</h1>
+  <p class="sub reveal d2">KyberSwap logs which app sent every swap. One week of those records shows a business driven by partners, not its own front end: 546 apps send more than half the volume, KyberSwap's own UI sends 13%, and a third arrives untagged, so nobody can say who brought it.</p>
+  <div class="kpis reveal d3">
+    <div class="kpi"><b>$577M</b><span>swapped on Ethereum in 7 days</span></div>
+    <div class="kpi"><b>548</b><span>source apps; 46 sent $1M or more</span></div>
+    <div class="kpi"><b>13.1%</b><span>of volume from KyberSwap's own UI</span></div>
+    <div class="kpi"><b>42.7%</b><span>of value is stablecoin to stablecoin</span></div>
+  </div>
+</section>
+
+<div class="story">
+  <h2 class="reveal">Who sends KyberSwap its flow</h2>
+  <p class="reveal">Named partner apps send 53.8% of value. The largest is DefiLlama's LlamaSwap at 12.1%, nearly as much as KyberSwap's own interface. The biggest single bucket, 33.1%, carries no source tag at all.</p>
+  <div class="chart reveal">
+    <h4>Share of KyberSwap Ethereum volume by source app, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">No source tag</span><div class="bar"><i class="" style="width:100.0%"></i></div><span class="val">33.1% · 13,077 swaps</span></div>
+    <div class="row"><span class="lab">KyberSwap UI</span><div class="bar"><i class="dim" style="width:39.6%"></i></div><span class="val">13.1% · 3,143</span></div>
+    <div class="row"><span class="lab">LlamaSwap</span><div class="bar"><i class="dim" style="width:36.6%"></i></div><span class="val">12.1% · 953</span></div>
+    <div class="row"><span class="lab">DeFi Saver</span><div class="bar"><i class="dim" style="width:18.7%"></i></div><span class="val">6.2% · 174</span></div>
+    <div class="row"><span class="lab">wmt-route</span><div class="bar"><i class="dim" style="width:10.3%"></i></div><span class="val">3.4% · 31</span></div>
+    <div class="row"><span class="lab">sector</span><div class="bar"><i class="dim" style="width:5.1%"></i></div><span class="val">1.7% · 554</span></div>
+    <div class="row"><span class="lab">kipseli</span><div class="bar"><i class="dim" style="width:4.8%"></i></div><span class="val">1.6% · 418</span></div>
+    <div class="row"><span class="lab">li.fi_binance</span><div class="bar"><i class="dim" style="width:4.8%"></i></div><span class="val">1.6% · 588</span></div>
+    <div class="row"><span class="lab">Pendle</span><div class="bar"><i class="dim" style="width:4.5%"></i></div><span class="val">1.5% · 852</span></div>
+    <p class="legend">Source names exactly as recorded in KyberSwap's ClientData events. 46,821 swaps, $576.6M. 538 smaller sources not shown.</p>
+  </div>
+
+  <h2 class="reveal">Partners differ completely in what they send</h2>
+  <div class="chart reveal">
+    <h4>Median swap size by source, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">wmt-route</span><div class="bar"><i class="" style="width:100.0%"></i></div><span class="val">$496,539</span></div>
+    <div class="row"><span class="lab">narsil</span><div class="bar"><i class="dim" style="width:18.3%"></i></div><span class="val">$90,733</span></div>
+    <div class="row"><span class="lab">mrfortune</span><div class="bar"><i class="dim" style="width:6.7%"></i></div><span class="val">$33,224</span></div>
+    <div class="row"><span class="lab">mm</span><div class="bar"><i class="dim" style="width:3.3%"></i></div><span class="val">$16,442</span></div>
+    <div class="row"><span class="lab">DeFi Saver</span><div class="bar"><i class="dim" style="width:2.8%"></i></div><span class="val">$13,730</span></div>
+    <div class="row"><span class="lab">LlamaSwap</span><div class="bar"><i class="dim" style="width:0.5%"></i></div><span class="val">$2,536</span></div>
+    <div class="row"><span class="lab">No source tag</span><div class="bar"><i class="dim" style="width:0.2%"></i></div><span class="val">$818</span></div>
+    <div class="row"><span class="lab">KyberSwap UI</span><div class="bar"><i class="dim" style="width:0.1%"></i></div><span class="val">$623</span></div>
+    <div class="row"><span class="lab">li.fi_binance</span><div class="bar"><i class="dim" style="width:0.0%"></i></div><span class="val">$177</span></div>
+    <p class="legend">Bars on a linear scale; anything under $20K barely shows. Overall median swap: $282. Swaps under $100 are 39% of count and 0.09% of value.</p>
+  </div>
+  <p class="reveal">A few sources send a handful of very large trades (wmt-route: 31 swaps, $19.8M); others send thousands of small retail swaps (li.fi via Binance Wallet: 588 swaps, median $177). 374 of the 548 sources sent fewer than 10 swaps all week: a long tail of integrations that went live and never grew.</p>
+
+  <h2 class="reveal">What flows through</h2>
+  <p class="reveal">42.7% of value is one stablecoin into another (USDC, USDT, DAI, USDS, USDe, PYUSD, USD1). As on CoW, the largest flow on a DEX aggregator is stablecoin rotation, not speculation.</p>
+
+  <h2 class="reveal">What I would do with this</h2>
+  <ul class="bets">
+    <li class="reveal"><b>1. Close the attribution gap</b><span>$190M a week arrives without a source tag. Requiring or incentivising a tag (fee rebates, analytics access) would show which partners actually drive a third of the business, and turn anonymous API flow into accounts BD can grow.</span></li>
+    <li class="reveal"><b>2. Activate the long tail</b><span>374 sources sent fewer than 10 swaps. A 30-day activation program for new integrations (onboarding check-in, co-marketing, usage alerts) costs little and targets partners who already did the hard part.</span></li>
+    <li class="reveal"><b>3. Tier partners by what they send</b><span>Whale routers, lending automation (DeFi Saver), aggregator front ends (LlamaSwap) and retail wallets need different terms. Median ticket size is a ready-made segmentation.</span></li>
+    <li class="reveal"><b>4. Sell stablecoin execution</b><span>With 43% of value stable to stable, a dedicated stable-swap product for treasuries and payment companies fits the flow KyberSwap already wins.</span></li>
+  </ul>
+
+  <h2 class="reveal">Method and limits</h2>
+  <ul class="method reveal">
+    <li>Source: Google BigQuery public Ethereum logs, MetaAggregationRouterV2 <code>0x6131b5fae19ea4f9d964eac0408e4408b66337b5</code>, Swapped and ClientData events. Window 23 to 29 Nov 2026 (UTC).</li>
+    <li>KyberSwap's own USD fields mispriced some illiquid tokens (15 large swaps showed inputs worth up to $113M that returned almost nothing). Each swap is valued at the middle of four valuations (KyberSwap in and out, DefiLlama-priced in and out), so one bad price cannot inflate it. 40 swaps unpriced.</li>
+    <li>Cross-checked: $576.6M is within about 8% of the Ethereum share of DefiLlama's KyberSwap volume for the week.</li>
+    <li>Wallets are not named. Source apps are named exactly as KyberSwap records them onchain.</li>
+  </ul>
+
+  <div class="next reveal"><a class="btn btn-ghost" href="../">About me</a><a class="btn btn-primary" href="mailto:chukwuradesmond10@gmail.com">Talk to me about this →</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Chukwura Desmond · onchain growth analyst</span><a href="../">chukwuradesmond.github.io</a></div></footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
