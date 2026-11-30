@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Work With AI · Chukwura Desmond</title>
+<meta name="description" content="An AI-native operator: how I run analytics, growth and shipping with LLMs and MCP connectors, with live evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.term{background:#05070a;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;margin-top:16px}
+.term .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:'Geist Mono',monospace;font-size:12px;color:var(--faint)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#2a3038;display:inline-block}
+.term pre{margin:0;padding:16px;overflow-x:auto;font-family:'Geist Mono',monospace;font-size:12.5px;line-height:1.55;color:#cfd6dc}
+.term pre.out{color:var(--accent);border-top:1px dashed var(--line-2)}
+.shot{margin-top:16px;border:1px solid var(--line-2);border-radius:14px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.note{font-size:13.5px;color:var(--faint);margin-top:10px}
+.stack{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+@media (max-width:720px){.stack{grid-template-columns:1fr}}
+.mkts{list-style:none;display:grid;gap:10px;margin-top:16px;counter-reset:m}
+.mkts li{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px}
+.mkts b{display:block;font-weight:600}
+.mkts span{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="page">
+<nav><div class="wrap">
+  <a class="brand" href="../">Chukwura Desmond<span>.</span></a>
+  <div class="navlinks"><a href="../#work">Work</a><a href="../#dashboards">Dashboards</a><a href="#markets">AI markets</a><a href="../#contact">Contact</a></div>
+</div></nav>
+<main class="wrap">
+<a class="crumb" href="../">← Home</a>
+<section class="casehero">
+  <div class="eyebrow reveal">AI-native operator</div>
+  <h1 class="reveal d1">I run my whole analytics and growth stack <em>with AI.</em></h1>
+  <p class="sub reveal d2">Not a researcher, not an ML engineer: an operator who ships with AI every day. Below is the stack, and live evidence you can open.</p>
+</section>
+
+<div class="story">
+  <h2 class="reveal">The stack</h2>
+  <div class="stack">
+    <div class="card reveal"><div class="k">Agents + connectors</div><h3>Claude with MCP</h3><p>One agent session drives Dune, BigQuery, Mixpanel, Microsoft Clarity, GitBook, Telegram analytics and the browser. I describe the question; it writes, runs and checks the work.</p></div>
+    <div class="card reveal d1"><div class="k">Shipping</div><h3>Products built with AI</h3><p>A full payments product, an embeddable widget, Python tooling and this site, all built with AI coding agents.</p></div>
+    <div class="card reveal"><div class="k">Analytics</div><h3>Questions to answers in minutes</h3><p>SQL across Dune and BigQuery, written and sanity-checked by an agent, with me owning the methodology and the call.</p></div>
+    <div class="card reveal d1"><div class="k">Building for agents</div><h3>Docs that AI can read</h3><p>Integration docs published with llms.txt so other people's agents can integrate without a human in the loop.</p></div>
+  </div>
+
+  <h2 class="reveal">Evidence 1: a live query, run by my agent</h2>
+  <p class="reveal">Asked in plain English: "How much USDC and USDT moved on Ethereum yesterday, and from how many senders?" The agent wrote the SQL, dry-ran it to check the cost, then ran it on Google BigQuery's public Ethereum data.</p>
+  <div class="term reveal"><div class="bar"><i></i><i></i><i></i>&nbsp; bigquery · 30 Nov 2026</div><pre>SELECT CASE token_address WHEN &quot;0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&quot; THEN &quot;USDC&quot; ELSE &quot;USDT&quot; END AS stablecoin,
+  COUNT(*) AS transfers,
+  ROUND(SUM(SAFE_CAST(value AS BIGNUMERIC))/1e6/1e9, 2) AS volume_usd_billions,
+  COUNT(DISTINCT from_address) AS senders
+FROM `bigquery-public-data.crypto_ethereum.token_transfers`
+WHERE block_timestamp &gt;= TIMESTAMP(&quot;2026-11-29&quot;)
+  AND block_timestamp &lt; TIMESTAMP(&quot;2026-11-30&quot;)
+  AND token_address IN (&quot;0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&quot;,&quot;0xdac17f958d2ee523a2206206994597c13d831ec7&quot;)
+GROUP BY 1 ORDER BY 3 DESC</pre><pre class="out">+------------+-----------+---------------------+---------+
+| stablecoin | transfers | volume_usd_billions | senders |
++------------+-----------+---------------------+---------+
+| USDC       |    489675 |               24.74 |   91135 |
+| USDT       |    599695 |                5.06 |  148824 |
++------------+-----------+---------------------+---------+</pre></div>
+  <p class="note">Raw transfer value for 29 Nov 2026. It counts every hop, including contract-to-contract movements, so it is gross flow, not payment volume. Knowing that difference is the job.</p>
+
+  <h2 class="reveal">Evidence 2: SweepFlow, built entirely with AI</h2>
+  <p class="reveal">Paste any wallet, get one payment link, and get paid from any wallet and any chain. I built the whole product with AI coding agents. <a style="color:var(--accent)" href="https://sweepflow.xyz">sweepflow.xyz ↗</a></p>
+  <div class="shot reveal"><img src="../assets/ai/sweepflow.jpg" alt="SweepFlow payment link builder" width="1440" height="300" loading="lazy"></div>
+
+  <h2 class="reveal">Evidence 3: docs written for AI agents</h2>
+  <p class="reveal">I rewrote the Dextopus integration docs and pointed builders' agents straight at <a style="color:var(--accent)" href="https://dextopus.gitbook.io/dextopus-docs/llms.txt">llms.txt ↗</a>, so an AI agent can read the whole API and integrate it. I also shipped the embeddable widget's exact-amount mode with an AI coding agent.</p>
+  <div class="shot reveal"><img src="../assets/ai/docs.jpg" alt="Dextopus docs with an llms.txt pointer for AI agents" width="1200" height="750" loading="lazy"></div>
+
+  <h2 class="reveal">Evidence 4: public onchain research</h2>
+  <p class="reveal">Seven public dashboards on how traders fund perps exchanges and trading terminals, built with an agent and used to open partnership talks. <a style="color:var(--accent)" href="../#dashboards">See them ↗</a></p>
+
+  <h2 class="reveal" id="markets">AI markets I would list next</h2>
+  <p class="reveal">How I think about AI as a market: what the community already argues about, with a clean public source to resolve on.</p>
+  <ul class="mkts">
+    <li class="reveal"><b>Next frontier model, by lab, by date</b><span>"Will Anthropic / OpenAI / Google / xAI release a new flagship model before [date]?" Release trackers are already a hobby; the market prices it. Resolves on the lab's official announcement.</span></li>
+    <li class="reveal"><b>Benchmark thresholds</b><span>"Will any model pass [score] on ARC-AGI or SWE-bench Verified by [date]?" Resolves on the public leaderboard.</span></li>
+    <li class="reveal"><b>Open weights vs closed</b><span>"Will an open-weight model reach the top 3 on LMArena by [date]?" The fight r/LocalLLaMA cares about most.</span></li>
+    <li class="reveal"><b>Usage, not hype</b><span>"Which model leads OpenRouter's weekly token rankings on [date]?" A market on what developers actually pay to use.</span></li>
+    <li class="reveal"><b>Lab money</b><span>"Will [lab] announce a round at or above [valuation] by [date]?" Resolves on the company's announcement.</span></li>
+    <li class="reveal"><b>AI agents onchain</b><span>"Will AI-agent payments on [chain] exceed [N] transactions in [month]?" Resolved from public onchain data, which is where my analytics come in.</span></li>
+  </ul>
+
+  <div class="next reveal"><a class="btn btn-ghost" href="../">← Back home</a><a class="btn btn-primary" href="mailto:chukwuradesmond10@gmail.com">Talk to me →</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Chukwura Desmond</span><a href="../">chukwuradesmond.github.io</a></div></footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
