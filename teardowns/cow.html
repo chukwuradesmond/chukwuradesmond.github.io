@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoW Top Traders · Chukwura Desmond</title>
+<meta name="description" content="Onchain teardown of CoW Protocol on Ethereum: who trades, how concentrated solvers are, 23 to 29 Nov 2026.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px}
+.kpi b{display:block;font-family:'Geist Mono',monospace;font-size:26px;font-weight:500;letter-spacing:-.03em}
+.kpi span{font-size:13px;color:var(--muted)}
+.chart{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 18px 12px;margin-top:16px}
+.chart h4{font-size:14px;font-weight:600;margin-bottom:12px}
+.row{display:grid;grid-template-columns:120px 1fr 150px;gap:10px;align-items:center;font-size:13.5px;margin:7px 0}
+@media (max-width:560px){.row{grid-template-columns:92px 1fr 104px;font-size:12.5px}}
+.row .lab{color:var(--muted)}
+.row .val{font-family:'Geist Mono',monospace;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar i.dim{background:#5f6873}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:6px;font-family:'Geist Mono',monospace;font-size:12.5px}
+.split div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.legend{font-size:12.5px;color:var(--faint);margin-top:10px}
+.flow{display:grid;grid-template-columns:repeat(5,auto);gap:8px;align-items:center;margin-top:16px;font-size:13px;overflow-x:auto}
+.flow .node{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:center;min-width:120px}
+.flow .node b{display:block;font-family:'Geist Mono',monospace;font-size:15px;color:var(--accent)}
+.flow .arr{color:var(--faint);font-family:'Geist Mono',monospace}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);text-align:center}}
+.bets{list-style:none;display:grid;gap:10px;margin-top:14px}
+.bets li{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px}
+.bets b{display:block;font-weight:600}
+.bets span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.method{font-size:14px;color:var(--muted)}
+.method li{margin:6px 0 6px 18px}
+code{font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--ink);word-break:break-all}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="page">
+<nav><div class="wrap">
+  <a class="brand" href="../">Chukwura Desmond<span>.</span></a>
+  <div class="navlinks"><a href="../#work">Work</a><a href="../ai/">AI</a><a href="../#contact">Contact</a></div>
+</div></nav>
+<main class="wrap">
+<p class="crumb">Onchain teardown · CoW Protocol · Ethereum · data 23 to 29 Nov 2026</p>
+<section class="casehero">
+  <div class="big reveal">18%</div>
+  <h1 class="reveal d1">One unlabelled trader is nearly a fifth of CoW's Ethereum volume</h1>
+  <p class="sub reveal d2">A week of every CoW trade and settlement on Ethereum, decoded from the settlement contract. CoW's volume is carried by a few professional traders and a lot of stablecoin rotation, while most retail users trade once and leave. Here is the breakdown, and four bets I would make with it.</p>
+  <div class="kpis reveal d3">
+    <div class="kpi"><b>$941M</b><span>priced volume on Ethereum in 7 days</span></div>
+    <div class="kpi"><b>14,059</b><span>traders; the median moved $148</span></div>
+    <div class="kpi"><b>78%</b><span>of volume from the top 1% of traders</span></div>
+    <div class="kpi"><b>71%</b><span>of traders made a single trade</span></div>
+  </div>
+</section>
+
+<div class="story">
+  <h2 class="reveal">Who carries CoW's volume</h2>
+  <p class="reveal">Volume is extremely concentrated. 680 traders who moved $100K or more in the week are 94% of value. The 8,876 traders under $1K, nearly two-thirds of all users, are 0.13%.</p>
+  <div class="chart reveal">
+    <h4>Share of CoW Ethereum volume by trader segment, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">Top 10</span><div class="bar"><i style="width:47.3%"></i></div><span class="val">47.3% · 10</span></div>
+    <div class="row"><span class="lab">Top 1%</span><div class="bar"><i style="width:78.1%"></i></div><span class="val">78.1% · 141</span></div>
+    <div class="row"><span class="lab">$100K+</span><div class="bar"><i class="dim" style="width:94.1%"></i></div><span class="val">94.1% · 680</span></div>
+    <div class="row"><span class="lab">Under $1K</span><div class="bar"><i class="dim" style="width:0.6%"></i></div><span class="val">0.13% · 8,876</span></div>
+    <p class="legend">Share of value · number of traders. Segments overlap (top 10 is inside top 1%). One of the top 10 is CoW's own ETH Flow contract, which pools many users; excluding it, the top 10 individual addresses are about 42%.</p>
+  </div>
+
+  <h2 class="reveal">The top of the book</h2>
+  <div class="chart reveal">
+    <h4>Largest CoW traders on Ethereum, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">Wallet A</span><div class="bar"><i style="width:100%"></i></div><span class="val">$169.2M · 18.0%</span></div>
+    <div class="row"><span class="lab">ETH Flow</span><div class="bar"><i class="dim" style="width:34.3%"></i></div><span class="val">$58.0M · 6.2%</span></div>
+    <div class="row"><span class="lab">Contract B</span><div class="bar"><i class="dim" style="width:33.4%"></i></div><span class="val">$56.5M · 6.0%</span></div>
+    <div class="row"><span class="lab">Wallet C</span><div class="bar"><i class="dim" style="width:23.4%"></i></div><span class="val">$39.6M · 4.2%</span></div>
+    <div class="row"><span class="lab">Wallet D</span><div class="bar"><i class="dim" style="width:20.6%"></i></div><span class="val">$34.9M · 3.7%</span></div>
+    <p class="legend">Wallet A: 1,626 trades on all 7 days, mostly WETH to USDC and USDC to USDT. Contract B: 15,339 trades, almost all USDT to USDC and back. Wallet D: 2,310 trades, USDC to USDT both ways. None carries a public label. A World Liberty multisig (public Etherscan label) also traded $17.6M in 60 trades on one day.</p>
+  </div>
+  <p class="reveal">The biggest users trade every day, at size, and a large part of their flow is stablecoin rotation. That is treasury and payments behaviour, not speculation: CoW is being used as execution infrastructure by a handful of professional desks and bots.</p>
+
+  <h2 class="reveal">Solver concentration depends on how you count</h2>
+  <p class="reveal">32 solvers settled the week. By value, the top 3 handled 44% and the top 5 handled 60%. But settlement count and value tell different stories.</p>
+  <div class="chart reveal">
+    <h4>Share of settlements versus share of value, top solvers, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">Solver A value</span><div class="bar"><i style="width:72.7%"></i></div><span class="val">20.5% of value</span></div>
+    <div class="row"><span class="lab">Solver A count</span><div class="bar"><i class="dim" style="width:9.9%"></i></div><span class="val">2.8% of settl.</span></div>
+    <div class="row"><span class="lab">Solver E value</span><div class="bar"><i style="width:27.7%"></i></div><span class="val">7.8% of value</span></div>
+    <div class="row"><span class="lab">Solver E count</span><div class="bar"><i class="dim" style="width:100%"></i></div><span class="val">28.2% of settl.</span></div>
+    <p class="legend">103,709 settlements, $941M. Solver A wins the large trades; Solver E wins the most auctions but small tickets. Bars scaled to the largest value in the chart.</p>
+  </div>
+  <p class="reveal">A decentralisation metric based on settlement count would rank Solver E as dominant; one based on value would rank Solver A. Both are true, and the value view is the one that matters for user outcomes.</p>
+
+  <h2 class="reveal">What I would do with this</h2>
+  <ul class="bets">
+    <li class="reveal"><b>1. Run the top 10 like key accounts</b><span>Ten addresses are close to half of Ethereum volume, and one is 18%. Each deserves an owner, a direct line, and early warning when its flow drops. Losing Wallet A would cost CoW nearly a fifth of its Ethereum volume overnight.</span></li>
+    <li class="reveal"><b>2. Package stablecoin rotation as a product</b><span>USDC to USDT flow is large, repetitive and price-sensitive. A treasury-grade stable swap offer (size guarantees, reporting, an API) would serve the desks already doing it, and attract payment companies and treasuries that are not yet on CoW.</span></li>
+    <li class="reveal"><b>3. Fix the one-and-done retail funnel</b><span>71% of traders made one trade in the week. A second-trade program (limit-order nudges, surplus shown after the first swap, wallet partner campaigns) is the cheapest growth lever CoW has.</span></li>
+    <li class="reveal"><b>4. Publish solver share by value, not just count</b><span>Solver decentralisation is a live narrative. Showing both views, and tracking the value share of the top solvers over time, makes CoW's story credible and spots risk early.</span></li>
+  </ul>
+
+  <h2 class="reveal">Method and limits</h2>
+  <ul class="method reveal">
+    <li>Source: Google BigQuery public Ethereum logs. Window 23 to 29 Nov 2026 (UTC). Ethereum only, which is about 91% of CoW's volume (DefiLlama, 30 days).</li>
+    <li>Contract GPv2Settlement <code>0x9008d19f58aabd9ed0d60971565aa8510560ab41</code>; Trade and Settlement events. Each trade is linked to the solver of its settlement transaction.</li>
+    <li>USD values: each trade priced on its USDC, USDT, DAI, USDS, WETH or ETH side (ETH at $1,627 on 30 Nov). 97% of 125,319 trades priced; the rest counted, not valued.</li>
+    <li>Cross-checked: $941M priced is within about 2 to 3% of the Ethereum share of DefiLlama's CoW volume for the same week.</li>
+    <li>Wallets and solvers are not named unless they carry a public label.</li>
+  </ul>
+
+  <div class="next reveal"><a class="btn btn-ghost" href="../">About me</a><a class="btn btn-primary" href="mailto:chukwuradesmond10@gmail.com">Talk to me about this →</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Chukwura Desmond · onchain growth analyst</span><a href="../">chukwuradesmond.github.io</a></div></footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
