@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velora Partner Flow · Chukwura Desmond</title>
+<meta name="description" content="Onchain teardown of Velora on Ethereum: which partners send the order flow, 23 to 29 Nov 2026.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px}
+.kpi b{display:block;font-family:'Geist Mono',monospace;font-size:26px;font-weight:500;letter-spacing:-.03em}
+.kpi span{font-size:13px;color:var(--muted)}
+.chart{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 18px 12px;margin-top:16px}
+.chart h4{font-size:14px;font-weight:600;margin-bottom:12px}
+.row{display:grid;grid-template-columns:120px 1fr 150px;gap:10px;align-items:center;font-size:13.5px;margin:7px 0}
+@media (max-width:560px){.row{grid-template-columns:92px 1fr 104px;font-size:12.5px}}
+.row .lab{color:var(--muted)}
+.row .val{font-family:'Geist Mono',monospace;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar i.dim{background:#5f6873}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:6px;font-family:'Geist Mono',monospace;font-size:12.5px}
+.split div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.legend{font-size:12.5px;color:var(--faint);margin-top:10px}
+.flow{display:grid;grid-template-columns:repeat(5,auto);gap:8px;align-items:center;margin-top:16px;font-size:13px;overflow-x:auto}
+.flow .node{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:center;min-width:120px}
+.flow .node b{display:block;font-family:'Geist Mono',monospace;font-size:15px;color:var(--accent)}
+.flow .arr{color:var(--faint);font-family:'Geist Mono',monospace}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);text-align:center}}
+.bets{list-style:none;display:grid;gap:10px;margin-top:14px}
+.bets li{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px}
+.bets b{display:block;font-weight:600}
+.bets span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.method{font-size:14px;color:var(--muted)}
+.method li{margin:6px 0 6px 18px}
+code{font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--ink);word-break:break-all}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="page">
+<nav><div class="wrap">
+  <a class="brand" href="../">Chukwura Desmond<span>.</span></a>
+  <div class="navlinks"><a href="../#work">Work</a><a href="../ai/">AI</a><a href="../#contact">Contact</a></div>
+</div></nav>
+<main class="wrap">
+<p class="crumb">Onchain teardown · Velora · Ethereum · data 23 to 29 Nov 2026</p>
+<section class="casehero">
+  <div class="big reveal">67.5%</div>
+  <h1 class="reveal d1">Two-thirds of Velora's Ethereum volume carries DefiLlama's partner tag</h1>
+  <p class="sub reveal d2">Velora's v6.2 router logs no events, so I decoded every successful call into it for a week, including calls made by other contracts. The partner field shows one channel, DefiLlama's LlamaSwap, sending two-thirds of the value. That is a distribution dependency worth knowing about, and a template for winning the next channel.</p>
+  <div class="kpis reveal d3">
+    <div class="kpi"><b>$331M</b><span>swapped through Augustus v6.2 on Ethereum in 7 days</span></div>
+    <div class="kpi"><b>10,523</b><span>swaps; median $630</span></div>
+    <div class="kpi"><b>2,933</b><span>distinct addresses called the router</span></div>
+    <div class="kpi"><b>564</b><span>partner tags seen in the week</span></div>
+  </div>
+</section>
+
+<div class="story">
+  <h2 class="reveal">Who sends Velora its flow</h2>
+  <p class="reveal">The partner tag <code>0x08a3…e437</code>, labelled on Etherscan as DefiLlama's wallet, appears on 3,737 swaps worth $223.5M, from 1,331 different callers. No other partner reaches 3.1%.</p>
+  <div class="chart reveal">
+    <h4>Share of Velora Ethereum value by partner tag, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">DefiLlama</span><div class="bar"><i class="" style="width:100.0%"></i></div><span class="val">67.5% · 3,737 swaps</span></div>
+    <div class="row"><span class="lab">No partner</span><div class="bar"><i class="dim" style="width:32.1%"></i></div><span class="val">21.7% · 1,719</span></div>
+    <div class="row"><span class="lab">SmartVault A</span><div class="bar"><i class="dim" style="width:4.4%"></i></div><span class="val">3.0% · 920</span></div>
+    <div class="row"><span class="lab">SmartVault B</span><div class="bar"><i class="dim" style="width:3.0%"></i></div><span class="val">2.0% · 1,315</span></div>
+    <div class="row"><span class="lab">Safe wallet</span><div class="bar"><i class="dim" style="width:1.9%"></i></div><span class="val">1.3% · 49</span></div>
+    <div class="row"><span class="lab">Others (559)</span><div class="bar"><i class="dim" style="width:6.7%"></i></div><span class="val">4.5%</span></div>
+    <p class="legend">Partner = the address packed into each swap's partnerAndFee field, checked onchain. 10,523 swaps, $331.2M.</p>
+  </div>
+  <p class="reveal">The same channel shows up elsewhere: on KyberSwap, LlamaSwap is the largest named source of Ethereum volume at 12.1%. LlamaSwap compares aggregators and sends each trade to the best quote, so for Velora winning LlamaSwap's routing is the biggest single growth lever on Ethereum.</p>
+
+  <h2 class="reveal">Who calls the router</h2>
+  <div class="chart reveal">
+    <h4>Share of Velora Ethereum value by calling address, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">Swap executor</span><div class="bar"><i class="" style="width:100.0%"></i></div><span class="val">13.1% · 469 swaps</span></div>
+    <div class="row"><span class="lab">Wallet A</span><div class="bar"><i class="dim" style="width:63.4%"></i></div><span class="val">8.3% · 10</span></div>
+    <div class="row"><span class="lab">Wallet B</span><div class="bar"><i class="dim" style="width:49.6%"></i></div><span class="val">6.5% · 11</span></div>
+    <div class="row"><span class="lab">Wallet C</span><div class="bar"><i class="dim" style="width:48.9%"></i></div><span class="val">6.4% · 134</span></div>
+    <div class="row"><span class="lab">Wallet D</span><div class="bar"><i class="dim" style="width:39.7%"></i></div><span class="val">5.2% · 70</span></div>
+    <div class="row"><span class="lab">LI.FI Diamond</span><div class="bar"><i class="dim" style="width:4.6%"></i></div><span class="val">0.6% · 1,271</span></div>
+    <p class="legend">"Swap executor" is a contract named GenericSwapExecutor. Wallets A to D route through the DefiLlama partner tag. LI.FI's Diamond is the most frequent integrator caller (1,271 swaps) but sends small tickets ($1.9M).</p>
+  </div>
+  <p class="reveal">A handful of large wallets carry real size (two wallets moved $48.8M in 21 swaps), while LI.FI sends many small swaps. As on CoW and KyberSwap, the business is a few heavy users on top of a long tail.</p>
+
+  <h2 class="reveal">What I would do with this</h2>
+  <ul class="bets">
+    <li class="reveal"><b>1. Treat LlamaSwap as a key account</b><span>Two-thirds of Ethereum value carries one partner tag. Quote win rate on LlamaSwap is the metric that matters most; tracking it daily, and knowing which pairs Velora loses, protects the core of the business.</span></li>
+    <li class="reveal"><b>2. Replicate the channel</b><span>Meta-aggregators and wallets that compare quotes (the LlamaSwap model) are Velora's best distribution. The next five such front ends are the BD target list.</span></li>
+    <li class="reveal"><b>3. Grow LI.FI's ticket size</b><span>LI.FI calls Velora 1,271 times a week for $1.9M. Velora already wins LI.FI's small swaps; winning even a few of its large stablecoin routes would multiply that partner's value.</span></li>
+    <li class="reveal"><b>4. Tag the untagged</b><span>21.7% of value arrives with no partner. Partner-fee sharing that is easy to switch on turns anonymous flow into accounts BD can grow.</span></li>
+  </ul>
+
+  <h2 class="reveal">Method and limits</h2>
+  <ul class="method reveal">
+    <li>Source: Google BigQuery public Ethereum traces: every successful call to Augustus v6.2 <code>0x6a000f20005980200259b80c5102003040001068</code> in 23 to 29 Nov 2026 (UTC), including calls from other contracts. The router emits no events, so swaps were decoded from calldata (tokens, amounts, partnerAndFee). Pool callbacks excluded.</li>
+    <li>Partner addresses were verified onchain; the top one carries Etherscan's public label for DefiLlama.</li>
+    <li>Value: both sides priced with DefiLlama token prices on 30 Nov; where they disagreed by more than 1.5x, the lower was used. 99.8% of swaps priced. Only 23 transactions had more than one swap call, so nothing is double counted.</li>
+    <li>DefiLlama implies about $285M of Velora Ethereum volume for the week; my $331M is 16% higher, most likely because I include calls routed through other contracts. Shares within the week are the point, not the total.</li>
+    <li>Wallets are not named unless publicly labelled.</li>
+  </ul>
+
+  <div class="next reveal"><a class="btn btn-ghost" href="../">About me</a><a class="btn btn-primary" href="mailto:chukwuradesmond10@gmail.com">Talk to me about this →</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Chukwura Desmond · onchain growth analyst</span><a href="../">chukwuradesmond.github.io</a></div></footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
