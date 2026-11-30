@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LI.FI Routing Split · Chukwura Desmond</title>
+<meta name="description" content="Onchain teardown of LI.FI on Ethereum: which integrators send the flow and which bridges win it, 23 to 29 Nov 2026.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px}
+.kpi b{display:block;font-family:'Geist Mono',monospace;font-size:26px;font-weight:500;letter-spacing:-.03em}
+.kpi span{font-size:13px;color:var(--muted)}
+.chart{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 18px 12px;margin-top:16px}
+.chart h4{font-size:14px;font-weight:600;margin-bottom:12px}
+.row{display:grid;grid-template-columns:120px 1fr 150px;gap:10px;align-items:center;font-size:13.5px;margin:7px 0}
+@media (max-width:560px){.row{grid-template-columns:92px 1fr 104px;font-size:12.5px}}
+.row .lab{color:var(--muted)}
+.row .val{font-family:'Geist Mono',monospace;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar i.dim{background:#5f6873}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:6px;font-family:'Geist Mono',monospace;font-size:12.5px}
+.split div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.legend{font-size:12.5px;color:var(--faint);margin-top:10px}
+.flow{display:grid;grid-template-columns:repeat(5,auto);gap:8px;align-items:center;margin-top:16px;font-size:13px;overflow-x:auto}
+.flow .node{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:center;min-width:120px}
+.flow .node b{display:block;font-family:'Geist Mono',monospace;font-size:15px;color:var(--accent)}
+.flow .arr{color:var(--faint);font-family:'Geist Mono',monospace}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);text-align:center}}
+.bets{list-style:none;display:grid;gap:10px;margin-top:14px}
+.bets li{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px}
+.bets b{display:block;font-weight:600}
+.bets span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.method{font-size:14px;color:var(--muted)}
+.method li{margin:6px 0 6px 18px}
+code{font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--ink);word-break:break-all}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="page">
+<nav><div class="wrap">
+  <a class="brand" href="../">Chukwura Desmond<span>.</span></a>
+  <div class="navlinks"><a href="../#work">Work</a><a href="../ai/">AI</a><a href="../#contact">Contact</a></div>
+</div></nav>
+<main class="wrap">
+<p class="crumb">Onchain teardown · LI.FI · Ethereum · data 23 to 29 Nov 2026</p>
+<section class="casehero">
+  <div class="big reveal">54%</div>
+  <h1 class="reveal d1">Two bridges carry over half of LI.FI's Ethereum value. Two others carry half its transactions.</h1>
+  <p class="sub reveal d2">Every LI.FI transfer and swap from Ethereum for one week, decoded from the LiFi Diamond, including the integrator that sent it and the bridge that won it. Value and volume follow completely different routes, and one integrator sends nearly half the money.</p>
+  <div class="kpis reveal d3">
+    <div class="kpi"><b>$83.3M</b><span>bridged out of Ethereum in 22,832 transfers</span></div>
+    <div class="kpi"><b>46%</b><span>of that value sent by jumper.exchange</span></div>
+    <div class="kpi"><b>302</b><span>integrators sent at least one transfer</span></div>
+    <div class="kpi"><b>$36.5M</b><span>more in same-chain swaps</span></div>
+  </div>
+</section>
+
+<div class="story">
+  <h2 class="reveal">Value and transactions take different bridges</h2>
+  <p class="reveal">Polymer and NEAR Intents carry 54% of the value. Across and Relay process 51% of all transfers but only 12.8% of the value: their median transfer is $37 and $25, against $1,997 on Polymer.</p>
+  <div class="chart reveal">
+    <h4>Share of LI.FI transfer value from Ethereum by bridge, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">Polymer</span><div class="bar"><i class="" style="width:100.0%"></i></div><span class="val">32.8% · median $1,997</span></div>
+    <div class="row"><span class="lab">NEAR Intents</span><div class="bar"><i class="" style="width:63.7%"></i></div><span class="val">20.9% · median $101</span></div>
+    <div class="row"><span class="lab">Mayan</span><div class="bar"><i class="dim" style="width:24.7%"></i></div><span class="val">8.1% · median $397</span></div>
+    <div class="row"><span class="lab">Across</span><div class="bar"><i class="dim" style="width:20.1%"></i></div><span class="val">6.6% · median $37</span></div>
+    <div class="row"><span class="lab">Relay</span><div class="bar"><i class="dim" style="width:18.9%"></i></div><span class="val">6.2% · median $25</span></div>
+    <div class="row"><span class="lab">Glacis</span><div class="bar"><i class="dim" style="width:18.6%"></i></div><span class="val">6.1%</span></div>
+    <div class="row"><span class="lab">Layerswap</span><div class="bar"><i class="dim" style="width:16.5%"></i></div><span class="val">5.4% · median $35</span></div>
+    <div class="row"><span class="lab">Celer CCTP</span><div class="bar"><i class="dim" style="width:15.5%"></i></div><span class="val">5.1%</span></div>
+    <div class="row"><span class="lab">LI.FI Intents</span><div class="bar"><i class="dim" style="width:14.0%"></i></div><span class="val">4.6%</span></div>
+    <p class="legend">28 bridges used. Polymer flow is 100% USDC, 72% of it to Arbitrum. Across: 6,315 transfers; Relay: 5,274.</p>
+  </div>
+  <p class="reveal">Large stablecoin moves go to Polymer; Bitcoin and other non-EVM routes go to NEAR Intents, which carried $5.98M of the $6.78M sent to Bitcoin. The small, frequent transfers that make up most of LI.FI's user count go to Across and Relay.</p>
+
+  <h2 class="reveal">Who sends the flow</h2>
+  <p class="reveal">LI.FI's own front end, Jumper, sends 46% of the value. Arbitrum's integration sends another 19%, mostly USDC. Wallets are the long tail that brings users: Rabby, Phantom, MetaMask, Ledger and Trezor together sent 5,000+ transfers.</p>
+  <div class="chart reveal">
+    <h4>Share of LI.FI transfer value from Ethereum by integrator, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">jumper.exchange</span><div class="bar"><i class="" style="width:100.0%"></i></div><span class="val">46.1% · 3,430 users</span></div>
+    <div class="row"><span class="lab">Arbitrum</span><div class="bar"><i class="dim" style="width:41.0%"></i></div><span class="val">18.9% · 418</span></div>
+    <div class="row"><span class="lab">Safe</span><div class="bar"><i class="dim" style="width:12.4%"></i></div><span class="val">5.7% · 19</span></div>
+    <div class="row"><span class="lab">Rabby</span><div class="bar"><i class="dim" style="width:11.3%"></i></div><span class="val">5.2% · 1,036</span></div>
+    <div class="row"><span class="lab">Reservoir</span><div class="bar"><i class="dim" style="width:8.0%"></i></div><span class="val">3.7% · 1</span></div>
+    <div class="row"><span class="lab">Phantom</span><div class="bar"><i class="dim" style="width:6.1%"></i></div><span class="val">2.8% · 710</span></div>
+    <div class="row"><span class="lab">Trezor Suite</span><div class="bar"><i class="dim" style="width:5.2%"></i></div><span class="val">2.4% · 21</span></div>
+    <div class="row"><span class="lab">Ledger</span><div class="bar"><i class="dim" style="width:3.3%"></i></div><span class="val">1.5% · 457</span></div>
+    <div class="row"><span class="lab">MetaMask</span><div class="bar"><i class="dim" style="width:2.6%"></i></div><span class="val">1.2% · 631</span></div>
+    <p class="legend">Integrator strings as recorded onchain (jumper.exchange, _arbitrum, safe-app, rabbykmsv2, phantom, trezor-suite, _ledger, metamask-bridge). Users = unique EVM receivers; non-EVM receivers are not countable.</p>
+  </div>
+  <p class="reveal">On same-chain swaps the leader is different: Binance Wallet sent 30.6% of swap value ($11.2M), ahead of Jumper at 19.8%. The Base app sent the most swaps of any integrator (4,823 from 2,781 users).</p>
+
+  <h2 class="reveal">Where the money goes</h2>
+  <div class="chart reveal">
+    <h4>Share of LI.FI transfer value from Ethereum by destination, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">Arbitrum</span><div class="bar"><i class="dim" style="width:100.0%"></i></div><span class="val">42.8%</span></div>
+    <div class="row"><span class="lab">Chain 1885…</span><div class="bar"><i class="dim" style="width:27.6%"></i></div><span class="val">11.8%</span></div>
+    <div class="row"><span class="lab">Base</span><div class="bar"><i class="dim" style="width:19.9%"></i></div><span class="val">8.5%</span></div>
+    <div class="row"><span class="lab">BNB</span><div class="bar"><i class="dim" style="width:19.6%"></i></div><span class="val">8.4%</span></div>
+    <div class="row"><span class="lab">Bitcoin</span><div class="bar"><i class="" style="width:18.9%"></i></div><span class="val">8.1%</span></div>
+    <div class="row"><span class="lab">Solana</span><div class="bar"><i class="" style="width:13.6%"></i></div><span class="val">5.8%</span></div>
+    <div class="row"><span class="lab">Robinhood</span><div class="bar"><i class="dim" style="width:13.1%"></i></div><span class="val">5.6%</span></div>
+    <p class="legend">"Chain 1885…" is chain ID 1885080386571452, which is not in LI.FI's public chain list; it received stablecoins, 81% through NEAR Intents. Bitcoin and Solana alone are 13.9% of value.</p>
+  </div>
+
+  <h2 class="reveal">What I would do with this</h2>
+  <ul class="bets">
+    <li class="reveal"><b>1. Grow integrators beyond Jumper</b><span>Jumper is 46% of value; 300 other integrators share the rest. A partner tier for the next ten wallets (Rabby, Phantom, Ledger, Trezor already send real flow) would reduce dependence on LI.FI's own front end and is the clearest BD target list.</span></li>
+    <li class="reveal"><b>2. Price by ticket size</b><span>Small transfers ($25 to $37 medians) go to Across and Relay, large stablecoin moves to Polymer. Routing already segments users by size; fees and partner revenue share can follow the same split.</span></li>
+    <li class="reveal"><b>3. Own the non-EVM corridor</b><span>NEAR Intents carries most of LI.FI's Bitcoin and unlisted-chain flow. Bitcoin and Solana are already 13.9% of value. A second strong route there reduces reliance on one bridge for the fastest-growing destinations.</span></li>
+    <li class="reveal"><b>4. Win the wallet swap market</b><span>Binance Wallet alone is 31% of same-chain swap value. Wallets choose LI.FI for swaps as well as bridges, so a combined swap and bridge offer is a stronger pitch to every wallet in the integrator list.</span></li>
+  </ul>
+
+  <h2 class="reveal">Method and limits</h2>
+  <ul class="method reveal">
+    <li>Source: Google BigQuery public Ethereum logs, contract LiFiDiamond <code>0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae</code>, events LiFiTransferStarted and LiFiGenericSwapCompleted. Window 23 to 29 Nov 2026 (UTC). Integrator and bridge names decoded from the event data.</li>
+    <li>Value = the amount handed to the bridge (after any source swap), priced with DefiLlama token prices on 30 Nov. 100% of transfers and 98% of swaps priced.</li>
+    <li>Scope: transfers that start on Ethereum through the main Diamond only. DefiLlama reports roughly $134M a week of LI.FI volume from Ethereum; my $83.3M counts bridged amounts only, so totals are lower. Shares within the week are the point, not the total.</li>
+    <li>Wallets are not named. Integrators are named exactly as LI.FI records them onchain.</li>
+  </ul>
+
+  <div class="next reveal"><a class="btn btn-ghost" href="../">About me</a><a class="btn btn-primary" href="mailto:chukwuradesmond10@gmail.com">Talk to me about this →</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Chukwura Desmond · onchain growth analyst</span><a href="../">chukwuradesmond.github.io</a></div></footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
