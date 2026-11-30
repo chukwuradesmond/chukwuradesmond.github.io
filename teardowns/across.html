@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Across TRON Corridor · Chukwura Desmond</title>
+<meta name="description" content="Onchain teardown of Across Protocol's Ethereum to TRON corridor and relayer concentration, 23 to 29 Nov 2026.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px}
+.kpi b{display:block;font-family:'Geist Mono',monospace;font-size:26px;font-weight:500;letter-spacing:-.03em}
+.kpi span{font-size:13px;color:var(--muted)}
+.chart{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 18px 12px;margin-top:16px}
+.chart h4{font-size:14px;font-weight:600;margin-bottom:12px}
+.row{display:grid;grid-template-columns:120px 1fr 150px;gap:10px;align-items:center;font-size:13.5px;margin:7px 0}
+@media (max-width:560px){.row{grid-template-columns:92px 1fr 104px;font-size:12.5px}}
+.row .lab{color:var(--muted)}
+.row .val{font-family:'Geist Mono',monospace;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar i.dim{background:#5f6873}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:6px;font-family:'Geist Mono',monospace;font-size:12.5px}
+.split div{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.legend{font-size:12.5px;color:var(--faint);margin-top:10px}
+.flow{display:grid;grid-template-columns:repeat(5,auto);gap:8px;align-items:center;margin-top:16px;font-size:13px;overflow-x:auto}
+.flow .node{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:center;min-width:120px}
+.flow .node b{display:block;font-family:'Geist Mono',monospace;font-size:15px;color:var(--accent)}
+.flow .arr{color:var(--faint);font-family:'Geist Mono',monospace}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);text-align:center}}
+.bets{list-style:none;display:grid;gap:10px;margin-top:14px}
+.bets li{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px}
+.bets b{display:block;font-weight:600}
+.bets span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.method{font-size:14px;color:var(--muted)}
+.method li{margin:6px 0 6px 18px}
+code{font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--ink);word-break:break-all}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="page">
+<nav><div class="wrap">
+  <a class="brand" href="../">Chukwura Desmond<span>.</span></a>
+  <div class="navlinks"><a href="../#work">Work</a><a href="../ai/">AI</a><a href="../#contact">Contact</a></div>
+</div></nav>
+<main class="wrap">
+<p class="crumb">Onchain teardown · Across Protocol · data 23 to 29 Nov 2026</p>
+<section class="casehero">
+  <div class="big reveal">64%</div>
+  <h1 class="reveal d1">One payments operator moves nearly two-thirds of Across's Ethereum to TRON flow</h1>
+  <p class="sub reveal d2">A week of Across deposits and fills, traced on both chains. The Ethereum to TRON corridor is a stablecoin payout rail, mostly for one unlabelled business, filled in 43 seconds for about 0.05% in fees. Here is what that means and what I would do with it.</p>
+  <div class="kpis reveal d3">
+    <div class="kpi"><b>$51.1M</b><span>left Ethereum through Across in 7 days</span></div>
+    <div class="kpi"><b>$7.9M</b><span>of it went to TRON, from just 25 wallets</span></div>
+    <div class="kpi"><b>43s</b><span>median fill time on the TRON corridor</span></div>
+    <div class="kpi"><b>39.7%</b><span>of fills into Ethereum by one relayer</span></div>
+  </div>
+</section>
+
+<div class="story">
+  <h2 class="reveal">Where money leaving Ethereum goes</h2>
+  <p class="reveal">TRON is the fourth-largest destination by value but has the smallest number of senders by far. Its average deposit is 18 times larger than Base's.</p>
+  <div class="chart reveal">
+    <h4>Across deposits from Ethereum by destination, USD, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">Arbitrum</span><div class="bar"><i class="dim" style="width:100%"></i></div><span class="val">$12.6M · 2,857</span></div>
+    <div class="row"><span class="lab">BNB Chain</span><div class="bar"><i class="dim" style="width:92.8%"></i></div><span class="val">$11.7M · 2,415</span></div>
+    <div class="row"><span class="lab">Base</span><div class="bar"><i class="dim" style="width:84.8%"></i></div><span class="val">$10.7M · 7,935</span></div>
+    <div class="row"><span class="lab">TRON</span><div class="bar"><i style="width:63.2%"></i></div><span class="val">$7.9M · 25</span></div>
+    <div class="row"><span class="lab">Robinhood</span><div class="bar"><i class="dim" style="width:33.4%"></i></div><span class="val">$4.2M · 4,137</span></div>
+    <div class="row"><span class="lab">HyperEVM</span><div class="bar"><i class="dim" style="width:12.2%"></i></div><span class="val">$1.5M · 303</span></div>
+    <div class="row"><span class="lab">Polygon</span><div class="bar"><i class="dim" style="width:11%"></i></div><span class="val">$1.4M · 1,006</span></div>
+    <p class="legend">Value · unique senders. 35,268 deposits, $51.1M. 13 smaller destinations (2.2% of value) not shown.</p>
+  </div>
+
+  <h2 class="reveal">The TRON corridor is one business</h2>
+  <p class="reveal">One wallet sent <b>$5.08M</b> of the corridor's $7.9M in 452 deposits, paying out to <b>358 different TRON wallets</b>. It has made more than 11,000 transactions and carries no public label. The next wallet sent $1.02M to a single recipient. Together they are 77% of the corridor.</p>
+  <div class="chart reveal">
+    <h4>Share of Ethereum to TRON volume by sender, 23 to 29 Nov 2026</h4>
+    <div class="split"><div style="width:64%;background:var(--accent);color:#0b0b06">Operator wallet 64.0%</div><div style="width:12.8%;background:#8a7f2a;color:#0b0b06">12.8%</div><div style="flex:1;background:#2f3640;color:var(--muted)">23 others 23.2%</div></div>
+    <p class="legend">550 deposits, all filled. Bridge fees paid on the corridor: $4,266 (about 0.05%); the operator paid 77% of them.</p>
+  </div>
+
+  <h2 class="reveal">Following the money end to end</h2>
+  <div class="flow reveal">
+    <div class="node">Binance and on/off-ramp gateway contracts<b>funding</b></div><span class="arr">→</span>
+    <div class="node">Operator wallet<b>$5.08M</b></div><span class="arr">→</span>
+    <div class="node">358 TRON wallets<b>90% forward it</b></div>
+  </div>
+  <p class="reveal">On Ethereum, the wallet is funded by Binance and by contracts named <code>GatewayOfframpRegistryV7</code> and <code>GatewayOnrampV8</code>. On TRON, all 358 recipients received their USDT, and 322 of them (90%) sent it onward, mostly one-to-one to separate wallets, with no single destination above 5.3%. About two-thirds of them also paid tiny amounts to one shared fee collector (229 wallets, $4.5K in total), which is typical of services that cover TRON network fees for their users.</p>
+  <p class="reveal">The data is consistent with an on/off-ramp or payout operator using Across as its USDT rail into TRON. I have not identified the company and do not name one.</p>
+
+  <h2 class="reveal">Who fills Across</h2>
+  <p class="reveal">Of 19 relayers filling deposits into Ethereum, the top one handled 39.7% of the value. The same relayer filled 81% of TRON deliveries; only two relayers filled the TRON corridor at all.</p>
+  <div class="chart reveal">
+    <h4>Share of fill value into Ethereum by relayer, 23 to 29 Nov 2026</h4>
+    <div class="row"><span class="lab">Relayer 1</span><div class="bar"><i style="width:100%"></i></div><span class="val">39.7% · 1,562 fills</span></div>
+    <div class="row"><span class="lab">Relayer 2</span><div class="bar"><i class="dim" style="width:48.4%"></i></div><span class="val">19.2% · 12,229</span></div>
+    <div class="row"><span class="lab">Relayer 3</span><div class="bar"><i class="dim" style="width:44.1%"></i></div><span class="val">17.5% · 2,101</span></div>
+    <div class="row"><span class="lab">Relayer 4</span><div class="bar"><i class="dim" style="width:22.2%"></i></div><span class="val">8.8% · 11,168</span></div>
+    <div class="row"><span class="lab">Relayer 5</span><div class="bar"><i class="dim" style="width:13.1%"></i></div><span class="val">5.2% · 1,563</span></div>
+    <div class="row"><span class="lab">14 others</span><div class="bar"><i class="dim" style="width:23.9%"></i></div><span class="val">9.5%</span></div>
+    <p class="legend">37,170 fills, $41.3M valued (USDC, USDT, WETH). Top 3 = 76.5%. Relayers 2 and 4 handle the small tickets.</p>
+  </div>
+
+  <h2 class="reveal">What I would do with this</h2>
+  <ul class="bets">
+    <li class="reveal"><b>1. Treat payout operators as a customer segment</b><span>One operator is nearly two-thirds of a corridor. That is both a concentration risk and a template. The same fingerprint (a high-frequency wallet paying hundreds of unique recipients on one destination) can be screened on every route to find the next ten operators and bring them in as named partners.</span></li>
+    <li class="reveal"><b>2. Build for payouts on TRON</b><span>These users move USDT on as soon as it lands and pay a third party for network fees. Batch payouts, fee coverage on delivery and payout-tier pricing would fit what this customer already does around Across.</span></li>
+    <li class="reveal"><b>3. Widen the relayer set on thin corridors</b><span>Two relayers fill TRON, one at 81%. If that relayer pauses, the operator's payouts stall. Targeted relayer incentives on corridors with fewer than three active relayers protect the flow that matters most.</span></li>
+    <li class="reveal"><b>4. Price the corridor on purpose</b><span>$7.9M paid $4,266 in fees. For a payout customer, speed and reliability are the product; there is room to test pricing on this corridor without losing it.</span></li>
+  </ul>
+
+  <h2 class="reveal">Method and limits</h2>
+  <ul class="method reveal">
+    <li>Sources: Google BigQuery public datasets (Ethereum logs and token transfers, TRON logs) and the Across indexer API. Window 23 to 29 Nov 2026 (UTC).</li>
+    <li>Ethereum SpokePool <code>0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5</code>; FundsDeposited and FilledRelay events. Chain IDs from the Across API.</li>
+    <li>Cross-checked: the TRON corridor in BigQuery (550 deposits, $7,948,825, 25 senders) matches the Across indexer (550, $7,939,725, 25) within 0.1%.</li>
+    <li>USD values: USDC and USDT at $1; WETH at $1,627 (ETH price on 30 Nov). Deposits in other tokens are counted, not valued (232 of 35,268).</li>
+    <li>Scope: deposits that start on Ethereum and fills into Ethereum only. Flows that start on other chains are not included.</li>
+    <li>Wallets are not named. The operator is described from onchain behaviour only.</li>
+  </ul>
+
+  <div class="next reveal"><a class="btn btn-ghost" href="../">About me</a><a class="btn btn-primary" href="mailto:chukwuradesmond10@gmail.com">Talk to me about this →</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Chukwura Desmond · onchain growth analyst</span><a href="../">chukwuradesmond.github.io</a></div></footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
